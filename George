@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-family:Segoe UI, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+    color:white;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 0 30px rgba(255,255,255,0.4);
+    width:90%;
+    max-width:400px;
+}
+
+h1{font-size:30px;}
+p{font-size:18px;}
+
+input,button{
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+button{
+    background:white;
+    color:#ff4b2b;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.signature{
+    margin-top:15px;
+    font-style:italic;
+    font-size:20px;
+}
+
+/* Heart Photo Frame */
+.heart-frame{
+    width:200px;
+    height:180px;
+    margin:15px auto;
+    position:relative;
+}
+
+.heart-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    clip-path:path("M100 30 C 100 0, 0 0, 0 60 C 0 120, 100 170, 100 170 C 100 170, 200 120, 200 60 C 200 0, 100 0, 100 30 Z");
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Name Input Box -->
+<div class="card" id="startBox">
+    <h1>💗 Valentine Surprise 💗</h1>
+    <p>Enter your beautiful name</p>
+    <input type="text" id="herName" placeholder="Your name">
+    <br>
+    <button onclick="startLove()">Open My Heart 💖</button>
+</div>
+
+<!-- Love Message Box -->
+<div class="card" id="loveBox" style="display:none;">
+    <h1 id="title"></h1>
+
+    <div class="heart-frame">
+        <!-- Replace this image with her real photo -->
+        <img src="https://via.placeholder.com/300x300.png?text=Her+Photo">
+    </div>
+
+    <p id="poem"></p>
+
+    <div class="signature">Forever yours,<br>Njenga G 💘</div>
+
+    <!-- WhatsApp Share Button -->
+    <button onclick="shareLink()">💌 Share My Valentine 💌</button>
+</div>
+
+<!-- Romantic Background Music -->
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Show love message with typewriter effect
+function startLove(){
+    let name=document.getElementById("herName").value.trim();
+    if(name===""){alert("Enter your name 💕");return;}
+    document.getElementById("startBox").style.display="none";
+    document.getElementById("loveBox").style.display="block";
+    document.getElementById("title").innerHTML="Happy Valentine, "+name+" 💖";
+
+    let text="You are the smile in my morning 🌅,\n"+
+             "The peace in my heart 💓,\n"+
+             "The dream I never want to wake from ✨.";
+    typeWriter(text);
+}
+
+// Typewriter effect
+function typeWriter(text){
+    let i=0;
+    let speed=50;
+    function typing(){
+        if(i<text.length){
+            document.getElementById("poem").innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(typing,speed);
+        }
+    }
+    typing();
+}
+
+// Share Link Button
+function shareLink() {
+    const link = "https://njengag-valentine.netlify.app"; // Your public link
+    navigator.clipboard.writeText(link).then(() => {
+        alert("Link copied! You can now share it 💖");
+        window.open("https://wa.me/?text="+encodeURIComponent("Check out my Valentine surprise 💌: "+link),"_blank");
+    }).catch(err=>{
+        alert("Oops! Could not copy link. Try manually: "+link);
+    });
+}
+
+// Floating hearts animation
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+20+"px";
+    heart.style.animationDuration=Math.random()*3+3+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
